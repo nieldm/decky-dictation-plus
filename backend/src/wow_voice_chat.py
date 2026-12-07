@@ -172,7 +172,7 @@ def _replace_spoken_slash_command(text: str, spoken_punctuation=False) -> str:
 # questions and exclamations are handled, because chat needs the inverted
 # opening marks and a spoken closing mark would otherwise appear as text.
 _SPANISH_PUNCTUATION_PATTERN = re.compile(
-    r"[ \t]*(?<!\w)(abre|cierra)[ \t]+(interrogaci[oó]n|exclamaci[oó]n)(?!\w)[ \t]*",
+    r"[ \t]*[.,!?;:]*[ \t]*(?<!\w)(abre|cierra)[ \t]+(interrogaci[oó]n|exclamaci[oó]n)(?!\w)[ \t]*[.,!?;:]*[ \t]*",
     re.IGNORECASE,
 )
 _SPANISH_PUNCTUATION = {
@@ -1076,7 +1076,7 @@ class WoWVoiceChat:
                 logger.error("Draft injection failed (%s)", type(exc).__name__)
                 success = False
             if success:
-                if draft["explicit_channel"] and self.remember_last_channel:
+                if draft["explicit_channel"] and draft["channel"] != "invite" and self.remember_last_channel:
                     self.last_channel = draft["channel"]
                     if self.channel_rememberer:
                         try:

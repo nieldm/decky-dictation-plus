@@ -154,6 +154,20 @@ def test_invite_is_not_remembered_as_last_channel(castellano):
     assert calls == []
 
 
+@patch("subprocess.run")
+def test_invite_is_not_remembered_on_review_confirm_path(mock_run, castellano):
+    mock_run.return_value = MagicMock(returncode=0)
+    calls = []
+    service = make_service(castellano, review_mode=True, remember_last_channel=True,
+                           channel_rememberer=calls.append)
+    service.queue_transcription("invitar a Juan")
+    draft = service.pending_snapshot()
+    assert draft["channel"] == "invite"
+    assert service.confirm_pending(draft["id"])
+    assert service.last_channel is None
+    assert calls == []
+
+
 # ---------------------------------------------------------------------------
 # Spanish spoken punctuation
 # ---------------------------------------------------------------------------
@@ -165,6 +179,10 @@ def test_invite_is_not_remembered_as_last_channel(castellano):
     ("Abre Interrogación ñandú", "¿ñandú"),
     ("abre   interrogacion   niño", "¿niño"),
     ("sin comandos, ¿verdad?", "sin comandos, ¿verdad?"),
+    ("abre interrogación, cómo estás", "¿cómo estás"),
+    ("hola abre interrogación, qué tal cierra interrogación", "hola ¿qué tal?"),
+    ("qué tal, cierra interrogación", "qué tal?"),
+    ("abre exclamación, vamos cierra exclamación", "¡vamos!"),
 ])
 def test_spanish_punctuation_commands(text, expected):
     assert _replace_spanish_spoken_punctuation(text) == expected
