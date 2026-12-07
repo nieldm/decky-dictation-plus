@@ -57,11 +57,14 @@ another recording or a settings change cannot overwrite that distinction.
 ## Scope and trade-offs
 
 Supported commands: comma, period, full stop, question mark, exclamation mark,
-exclamation point, colon, semicolon, ellipsis. These are English commands only,
-active with English or Auto Detect selected. The worker returns text without a
-detected-language field, so Auto Detect interprets matching English words even
-inside mixed-language transcripts; explicitly selecting another language
-disables the conversion.
+exclamation point, colon, semicolon, ellipsis. These English commands are
+active with English or Auto Detect selected. Castilian Spanish adds
+`abre interrogación` → `¿`, `cierra interrogación` → `?`,
+`abre exclamación` → `¡`, and `cierra exclamación` → `!`, active with Spanish
+selected (including the WoW Castellano profile). The worker returns text
+without a detected-language field, so Auto Detect interprets matching English
+words even inside mixed-language transcripts; explicitly selecting a language
+other than English or Spanish disables the conversion.
 
 A deterministic converter cannot distinguish the punctuation command “period”
 from “a period of time.” The option therefore defaults off and explains how to

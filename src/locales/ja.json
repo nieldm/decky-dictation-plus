@@ -177,7 +177,7 @@
   "Cancel (touch)": "キャンセル（タッチ）",
   "Change binding": "割り当てを変更",
   "Spoken punctuation": "音声による句読点入力",
-  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.": "英語または自動検出では、comma、period、question markと発音して句読点を入力できます。これらの単語をそのまま入力するにはオフにしてください。",
+  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.": "英語または自動検出では、comma、period、question markと発音して句読点を入力できます。スペイン語では、abre interrogación、cierra interrogación、abre exclamación、cierra exclamaciónと発音します。これらの単語をそのまま入力するにはオフにしてください。",
   "Could not set spoken punctuation": "音声による句読点入力を設定できませんでした",
   "Microphone troubleshooting": "マイクのトラブルシューティング",
   "Microphone guide. Use Up and Down to scroll.": "マイクのガイド。上下でスクロールします。",

@@ -177,7 +177,7 @@
   "Cancel (touch)": "Abbrechen (antippen)",
   "Change binding": "Belegung ändern",
   "Spoken punctuation": "Gesprochene Satzzeichen",
-  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.": "Sage bei Englisch oder automatischer Erkennung comma, period oder question mark, um Satzzeichen einzufügen. Deaktiviere die Option, um diese Wörter wörtlich zu schreiben.",
+  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.": "Bei Englisch oder automatischer Erkennung sage comma, period oder question mark, um Satzzeichen einzufügen. Bei Spanisch sage abre interrogación, cierra interrogación, abre exclamación oder cierra exclamación. Deaktiviere die Option, um diese Wörter wörtlich zu schreiben.",
   "Could not set spoken punctuation": "Gesprochene Satzzeichen konnten nicht eingestellt werden",
   "Microphone troubleshooting": "Mikrofonprobleme beheben",
   "Microphone guide. Use Up and Down to scroll.": "Mikrofonanleitung. Mit Auf und Ab scrollen.",

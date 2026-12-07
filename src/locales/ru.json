@@ -177,7 +177,7 @@
   "Cancel (touch)": "Отмена (касанием)",
   "Change binding": "Изменить сочетание",
   "Spoken punctuation": "Голосовая пунктуация",
-  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.": "При английском языке или автоопределении произнесите comma, period или question mark для вставки знаков препинания. Отключите, чтобы вводить эти слова буквально.",
+  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.": "При английском языке или автоопределении произнесите comma, period или question mark для вставки знаков препинания. При испанском произнесите abre interrogación, cierra interrogación, abre exclamación или cierra exclamación. Отключите, чтобы вводить эти слова буквально.",
   "Could not set spoken punctuation": "Не удалось настроить голосовую пунктуацию",
   "Microphone troubleshooting": "Устранение проблем с микрофоном",
   "Microphone guide. Use Up and Down to scroll.": "Руководство по микрофону. Прокручивайте кнопками Вверх и Вниз.",

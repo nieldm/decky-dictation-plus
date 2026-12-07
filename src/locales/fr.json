@@ -177,7 +177,7 @@
   "Cancel (touch)": "Annuler (toucher)",
   "Change binding": "Modifier le raccourci",
   "Spoken punctuation": "Ponctuation dictée",
-  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.": "En anglais ou en détection automatique, dites comma, period ou question mark pour insérer la ponctuation. Désactivez cette option pour écrire ces mots littéralement.",
+  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.": "En anglais ou en détection automatique, dites comma, period ou question mark pour insérer la ponctuation. En espagnol, dites abre interrogación, cierra interrogación, abre exclamación ou cierra exclamación. Désactivez cette option pour écrire ces mots littéralement.",
   "Could not set spoken punctuation": "Impossible de configurer la ponctuation dictée",
   "Microphone troubleshooting": "Dépannage du microphone",
   "Microphone guide. Use Up and Down to scroll.": "Guide du microphone. Utilisez Haut et Bas pour faire défiler.",
