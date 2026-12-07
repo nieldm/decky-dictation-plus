@@ -14,7 +14,7 @@ Speak naturally and Decktation transcribes your words locally, then types them i
 - Speak a channel prefix such as “party” to route game chat.
 - Say “command gg” or “command ready” to enter `/gg` or `/ready` without a chat-channel prefix.
 - Adjust the Whisper model and transcription language in the plugin.
-- Enable **Spoken punctuation** in Advanced settings to turn English commands such as “comma” and “question mark” into symbols.
+- Enable **Spoken punctuation** in Advanced settings to turn commands such as “comma”, “question mark”, and Spanish “abre interrogación” into symbols.
 - The optional WoW context addon can provide saved game context, but its updates are not reliably live; see [upstream issue #13](https://github.com/silverfoxy/decktation/issues/13).
 
 In **Advanced settings → Feedback → Output volume while recording**, choose **Unchanged** (default) or **Mute**. Decktation restores the original output volume when recording ends or is cancelled, before transcription. Volume control uses the desktop PulseAudio/PipeWire session through `pactl`.
