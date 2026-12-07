@@ -42,7 +42,9 @@ def test_bundled_vocabulary_routes_every_supported_language():
     root = Path(__file__).resolve().parents[1]
     vocabulary = json.loads((root / "defaults/channel_languages.json").read_text())["localized_channels"]
     presets = json.loads((root / "defaults/game_presets.json").read_text())
-    channels = {**presets["wow"]["channels"], **presets["guildwars2"]["channels"]}
+    # wow_castellano adds the invite command; every bundled trigger must resolve against some preset.
+    channels = {**presets["wow"]["channels"], **presets["guildwars2"]["channels"],
+                **presets["wow_castellano"]["channels"]}
     parakeet_languages = set("bg hr cs da nl en et fi fr de el hu it lv lt mt pl pt ro ru sk sl es sv uk".split())
     assert vocabulary.keys() == SUPPORTED_WHISPER_LANGUAGES
     assert parakeet_languages <= vocabulary.keys()

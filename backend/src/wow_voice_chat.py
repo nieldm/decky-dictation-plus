@@ -168,6 +168,65 @@ def _replace_spoken_slash_command(text: str, spoken_punctuation=False) -> str:
     return _TranscriptionText(message, slash_command=True)
 
 
+# Castilian Spanish spoken punctuation. Only the opening and closing marks of
+# questions and exclamations are handled, because chat needs the inverted
+# opening marks and a spoken closing mark would otherwise appear as text.
+_SPANISH_PUNCTUATION_PATTERN = re.compile(
+    r"[ \t]*(?<!\w)(abre|cierra)[ \t]+(interrogaci[oó]n|exclamaci[oó]n)(?!\w)[ \t]*",
+    re.IGNORECASE,
+)
+_SPANISH_PUNCTUATION = {
+    ("abre", "interrogacion"): "¿",
+    ("abre", "exclamacion"): "¡",
+    ("cierra", "interrogacion"): "?",
+    ("cierra", "exclamacion"): "!",
+}
+
+
+def _fold_accents(word: str) -> str:
+    decomposed = unicodedata.normalize("NFD", word.casefold())
+    return "".join(char for char in decomposed if unicodedata.category(char) != "Mn")
+
+
+def _replace_spanish_spoken_punctuation(text: str) -> str:
+    """Turn 'abre interrogación' into ¿ and 'cierra exclamación' into !.
+
+    The opening mark attaches to the following word and the closing mark to the
+    preceding word, so 'hola abre interrogación qué tal cierra interrogación'
+    becomes 'hola ¿qué tal?'. Text without these commands is returned unchanged.
+    """
+    def replace(match):
+        key = (_fold_accents(match.group(1)), _fold_accents(match.group(2)))
+        mark = _SPANISH_PUNCTUATION[key]
+        if key[0] == "abre":
+            return (" " if match.start() else "") + mark
+        return mark + " "
+
+    converted, count = _SPANISH_PUNCTUATION_PATTERN.subn(replace, text)
+    return converted.strip() if count else text
+
+
+_INVITE_NAME = re.compile(r"[^\W\d_]+")
+
+
+def _invite_target(text: str) -> str:
+    """Return the single character name that /invite accepts.
+
+    Speech often includes filler after the name ('invitar a Juan por favor') and
+    Whisper may add punctuation. The spoken Spanish preposition 'a' is skipped
+    because the trigger match cannot see it when it ends the utterance ('invitar a').
+    WoW names are one word and case-insensitive, so the first remaining letter run
+    is kept and title-cased. Returns '' when no name is found.
+    """
+    words = _INVITE_NAME.findall(text)
+    while words and words[0].casefold() == "a":
+        words.pop(0)
+    if not words:
+        return ""
+    name = words[0]
+    return name[:1].upper() + name[1:].lower()
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -322,7 +381,8 @@ class WoWVoiceChat:
         self.remember_last_channel = remember_last_channel
         self.last_channel = last_channel
         self.channel_rememberer = channel_rememberer
-        self.transcription_language = None if transcription_language in (None, "", "auto") else transcription_language
+        self._configured_transcription_language = None if transcription_language in (None, "", "auto") else transcription_language
+        self.transcription_language = self._effective_transcription_language()
         self.spoken_punctuation = spoken_punctuation
         self.model_size = model_size
         self.pending_text = None
@@ -743,7 +803,9 @@ class WoWVoiceChat:
             text = _capitalize_standalone_i(text)
             if self.transcription_language in (None, "en"):
                 text = _replace_spoken_slash_command(text, self._spoken_punctuation_active())
-            if self._spoken_punctuation_active() and not (
+            if self._spanish_punctuation_active():
+                text = _replace_spanish_spoken_punctuation(text)
+            elif self._spoken_punctuation_active() and not (
                 isinstance(text, _TranscriptionText) and text.slash_command
             ):
                 text = _replace_spoken_punctuation(text)
@@ -781,10 +843,17 @@ class WoWVoiceChat:
             "timestamp": self.last_transcription_time or 0
         }
 
+    def _effective_transcription_language(self):
+        """A preset's transcription_language wins; otherwise the user's setting applies."""
+        forced = self.preset.get("transcription_language")
+        language = forced if forced not in (None, "", "auto") else self._configured_transcription_language
+        return None if language in (None, "", "auto") else language
+
     def set_preset(self, preset: dict):
         """Update the active game preset without restarting the service"""
         self.cancel_pending()
         self.preset = preset
+        self.transcription_language = self._effective_transcription_language()
         self.default_channel = preset.get("default_channel", "say")
         self.channel_commands = preset.get("channels") or {"say": "", "type": ""}
         self.casual_case = bool(preset.get("casual_case", False))
@@ -838,6 +907,9 @@ class WoWVoiceChat:
         if selected:
             channel, offset = selected
             message = text[offset:].strip()
+            if channel == "invite":
+                # Invites take a player name only; formatting must not change it.
+                return channel, _invite_target(message), True
             if self.casual_case:
                 message = _format_casual_message(message, preserve_punctuation)
             return channel, message, True
@@ -852,9 +924,13 @@ class WoWVoiceChat:
     def _spoken_punctuation_active(self):
         return self.spoken_punctuation and self.transcription_language in (None, "en")
 
+    def _spanish_punctuation_active(self):
+        return self.spoken_punctuation and self.transcription_language == "es"
+
     def set_transcription_options(self, language=None):
         """Update whisper.cpp transcription options without reloading the model."""
-        self.transcription_language = None if language in (None, "", "auto") else language
+        self._configured_transcription_language = None if language in (None, "", "auto") else language
+        self.transcription_language = self._effective_transcription_language()
 
     def set_model_size(self, model_size):
         """Update the selected model size and reload if a model is already active."""
@@ -1274,10 +1350,17 @@ class WoWVoiceChat:
         # Parse channel from text if not explicitly provided.
         if channel is None:
             channel, text, explicitly_selected = self._parse_channel_and_text(text)
-            if explicitly_selected and self.remember_last_channel:
+            # An invite is a one-off command, not a chat destination to remember.
+            if explicitly_selected and self.remember_last_channel and channel != "invite":
                 self.last_channel = channel
                 if self.channel_rememberer:
                     self.channel_rememberer(channel)
+        if channel == "invite":
+            text = _invite_target(text)
+        if channel == "invite" and not text:
+            # "/invite " with no name would show WoW's usage error; send nothing.
+            self._injection_error = "No player name was heard after the invite phrase."
+            return False
 
         channel_cmd = "" if channel == "command" else self.channel_commands.get(channel, "/s ")
 

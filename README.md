@@ -63,6 +63,44 @@ Under **Advanced settings → Sending → Text insertion**, choose **Paste** or 
 
 WoW and GW2 presets normally open game chat, add the selected channel command, and send the message; the spoken **type** channel enters text without opening chat. **Generic** also enters text directly in the focused field. See the [commands available in each profile](doc/ADVANCED_CONFIGURATION.md#commands-by-profile) for spoken triggers and their game commands, or the [website profile reference](https://decktation.com/walkthrough/#profile-commands).
 
+### WoW Castellano voice commands
+
+Choose **WoW Castellano** under **Mode**. This profile transcribes in Spanish whatever the transcription language setting says, and it recognises Spanish channel phrases. Keep **Text insertion** on **Paste**: Type only handles ASCII, so ¿, ¡, ñ, and accents need the clipboard path.
+
+| Say (Spanish) | Sends | Use it for |
+| --- | --- | --- |
+| **grupo** … or **chat de grupo** … | `/p …` | Party chat |
+| **hermandad** … or **chat de hermandad** … | `/g …` | Guild chat |
+| **responder** … or **responde** … | `/r …` | Reply to the last whisper |
+| **invitar a** *nombre* (also **invita a**, **invitar**) | `/invite Nombre` | Invite one player |
+| **decir** … or **chat local** … | `/s …` | Say; also the default when no phrase is spoken |
+
+Without a phrase, the message goes to **Say**. Phrases are only matched at the start of the message, so a sentence such as "el grupo se fue" is sent to Say.
+
+- **Invites** use the first word after the phrase as the player name and title-case it (`juan por favor` → `/invite Juan`). Extra words are dropped. If no name is heard, nothing is sent. Speech recognition can mishear a name, and nothing checks the name against your friends list or group, so review the name before sending: a wrong name invites the wrong player. Use **Review before sending** under **Transcription sending** if you want to check each message first. Invites are never remembered as the last channel.
+- **Spoken punctuation** (turn it on under **Spoken punctuation**) turns Spanish phrases into marks: **abre interrogación** → `¿`, **cierra interrogación** → `?`, **abre exclamación** → `¡`, **cierra exclamación** → `!`. The toggle's description still mentions only English; these phrases apply to the Castellano profile.
+- **Replies** only work after you have received a whisper; the game reports when there is nobody to reply to.
+- Whispers to a named player, other channels such as raid, officer, and yell, and a wider WoW vocabulary are not part of this profile yet. Channel phrases live in [`defaults/channel_languages.json`](defaults/channel_languages.json), under `localized_channels` → `es`.
+
+### Comandos de voz para WoW Castellano
+
+Elige **WoW Castellano** en **Mode**. Este perfil transcribe en español aunque el ajuste de idioma de transcripción esté en otro valor, y reconoce las frases de canal en castellano. Deja **Text insertion** en **Paste**: Type solo escribe ASCII, así que ¿, ¡, ñ y las tildes necesitan la ruta del portapapeles.
+
+| Di (español) | Envía | Para qué sirve |
+| --- | --- | --- |
+| **grupo** … o **chat de grupo** … | `/p …` | Chat de grupo |
+| **hermandad** … o **chat de hermandad** … | `/g …` | Chat de hermandad |
+| **responder** … o **responde** … | `/r …` | Responder al último susurro |
+| **invitar a** *nombre* (también **invita a**, **invitar**) | `/invite Nombre` | Invitar a un jugador |
+| **decir** … o **chat local** … | `/s …` | Decir; también es el destino si no dices ninguna frase |
+
+Sin frase, el mensaje va a **Decir**. Las frases solo se reconocen al principio del mensaje, así que «el grupo se fue» se envía a Decir.
+
+- **Invitaciones**: se usa la primera palabra después de la frase como nombre del jugador, con la primera letra en mayúscula (`juan por favor` → `/invite Juan`). Las demás palabras se descartan. Si no se oye ningún nombre, no se envía nada. El reconocimiento de voz puede confundir un nombre y nada lo compara con tu lista de amigos o tu grupo, así que revisa el nombre antes de enviarlo: un nombre equivocado invita al jugador equivocado. Si quieres revisar cada mensaje, usa **Review before sending** en **Transcription sending**. Las invitaciones nunca se recuerdan como último canal.
+- **Puntuación hablada** (actívala en **Spoken punctuation**): **abre interrogación** → `¿`, **cierra interrogación** → `?`, **abre exclamación** → `¡`, **cierra exclamación** → `!`. La descripción del interruptor todavía menciona solo el inglés; estas frases se aplican al perfil Castellano.
+- **Respuestas**: solo funcionan después de recibir un susurro; el juego avisa cuando no hay nadie a quien responder.
+- Los susurros a un jugador concreto, otros canales como banda, oficiales o grito, y un vocabulario de WoW más amplio todavía no forman parte de este perfil. Las frases de canal están en [`defaults/channel_languages.json`](defaults/channel_languages.json), en `localized_channels` → `es`.
+
 If your microphone crackles or transcription is poor, see [microphone troubleshooting](doc/TROUBLESHOOTING.md#microphone-crackles-pops-or-cuts-out) for Steam Voice settings to try, including a workaround reported by a Steam Deck LCD user.
 
 ## Documentation
