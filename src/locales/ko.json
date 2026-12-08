@@ -177,7 +177,7 @@
   "Cancel (touch)": "취소 (터치)",
   "Change binding": "버튼 조합 변경",
   "Spoken punctuation": "음성 문장 부호",
-  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.": "영어 또는 자동 감지에서 comma, period, question mark라고 말하면 문장 부호를 입력합니다. 해당 단어를 그대로 입력하려면 끄세요.",
+  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.": "영어 또는 자동 감지에서 comma, period, question mark라고 말하면 문장 부호를 입력합니다. 스페인어에서는 abre interrogación, cierra interrogación, abre exclamación, cierra exclamación이라고 말합니다. 해당 단어를 그대로 입력하려면 끄세요.",
   "Could not set spoken punctuation": "음성 문장 부호를 설정하지 못했습니다",
   "Microphone troubleshooting": "마이크 문제 해결",
   "Microphone guide. Use Up and Down to scroll.": "마이크 안내. 위아래로 스크롤하세요.",

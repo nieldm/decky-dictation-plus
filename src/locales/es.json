@@ -177,7 +177,7 @@
   "Cancel (touch)": "Cancelar (tocar)",
   "Change binding": "Cambiar asignación",
   "Spoken punctuation": "Puntuación hablada",
-  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.": "Con inglés o detección automática, di comma, period o question mark para insertar signos de puntuación. Desactiva esta opción para escribir esas palabras literalmente.",
+  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.": "Con inglés o detección automática, di comma, period o question mark para insertar signos de puntuación. Con español, di abre interrogación, cierra interrogación, abre exclamación o cierra exclamación. Desactívala para escribir estas palabras literalmente.",
   "Could not set spoken punctuation": "No se pudo configurar la puntuación hablada",
   "Microphone troubleshooting": "Solucionar problemas del micrófono",
   "Microphone guide. Use Up and Down to scroll.": "Guía del micrófono. Usa Arriba y Abajo para desplazarte.",

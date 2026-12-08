@@ -6,7 +6,7 @@ Most settings can be changed in the Decktation panel. The source configuration f
 
 - **Model:** Base is fastest, Small is a balanced choice, and Medium is more accurate but slower. A model may download from Hugging Face the first time it is used.
 - **Language:** Choose a transcription language, or leave **Lang** on **Auto** for automatic detection.
-- **Spoken punctuation:** Off by default. Enable in **Advanced settings → Sending** to convert English punctuation commands with **Auto Detect** or **English** selected. Other selected languages leave the words unchanged. Say “hello comma how are you question mark” to produce `hello, how are you?`. Supported commands are comma, period/full stop, question mark, exclamation mark/point, colon, semicolon, and ellipsis. Commands ignore case; multiword commands also accept hyphens. Casual chat keeps explicitly spoken trailing periods and ellipses, while still removing Whisper's automatic trailing periods. Turn it off when dictating these words literally. Processing stays local and does not add another model. Standalone users can pass `--spoken-punctuation`.
+- **Spoken punctuation:** Off by default. Enable in **Advanced settings → Sending** to convert spoken punctuation commands. With **Auto Detect** or **English** selected, say “hello comma how are you question mark” to produce `hello, how are you?`. With **Spanish** selected (including the WoW Castellano profile), “abre interrogación”, “cierra interrogación”, “abre exclamación”, and “cierra exclamación” produce `¿`, `?`, `¡`, and `!`. Other selected languages leave the words unchanged. Supported commands are comma, period/full stop, question mark, exclamation mark/point, colon, semicolon, and ellipsis. Commands ignore case; multiword commands also accept hyphens. Casual chat keeps explicitly spoken trailing periods and ellipses, while still removing Whisper's automatic trailing periods. Turn it off when dictating these words literally. Processing stays local and does not add another model. Standalone users can pass `--spoken-punctuation`.
 - **Transcription sending:** Choose Send immediately, Review before sending, or Send after countdown. Review stays visible until you tap your recording binding to send or hold it for 0.6 seconds to cancel. Long messages and typing failures require review in the Decktation panel. Countdown waits 3–6 seconds and a press of the recording binding cancels it; opening QAM pauses it for explicit review. Existing Confirm settings migrate to countdown.
 - **Text insertion (experimental comparison):** In **Advanced settings → Sending**, choose Paste (default), ydotool typing, or Gamescope typing. Paste handles Unicode in games that allow clipboard paste. ydotool types US-layout ASCII at 1 ms key delay / 0 ms hold; custom presets may set `key_delay` and `key_hold` (0–100 ms). Unsupported characters fail before opening chat, with no fallback. Gamescope sends the complete UTF-8 message through its private input-method protocol in Gaming Mode, limited in this experiment to **40 characters including any channel prefix** (Gamescope's temporary map has 47 keycode slots); longer text fails before opening chat. It **always leaves Enter to you**, even when Press Enter yourself is otherwise off. A successful command exit does not prove the game received the text. Missing Gamescope or failed injection does not fall back to another method. Existing `typeAsKeys=true` settings migrate to ydotool. Use the Generic preset when the target text field is already focused. See [Gamescope test procedure](gamescope-typing-research.md) before asking testers to use it in a game.
 - **Press Enter yourself:** Types the message without submitting it. In review mode, the confirmation action is labeled Type into chat. Press Enter in the game to send. This is mandatory while Gamescope typing is selected.
@@ -32,14 +32,15 @@ not upload anything; sending each report remains a separate explicit action.
 
 ## Game presets
 
-In v0.3.24 and later, **Edit game profile → Sending → Casual chat formatting** controls whether the first letter is lowercased and automatic trailing periods are removed. Turn it off to preserve transcription capitalization and punctuation. The setting applies per profile immediately after saving; WoW, WoW Forever, and Guild Wars 2 default to On, while Generic defaults to Off.
+In v0.3.24 and later, **Edit game profile → Sending → Casual chat formatting** controls whether the first letter is lowercased and automatic trailing periods are removed. Turn it off to preserve transcription capitalization and punctuation. The setting applies per profile immediately after saving; WoW, WoW Forever, WoW Castellano, and Guild Wars 2 default to On, while Generic defaults to Off.
 
-Decktation includes four presets defined in [`defaults/game_presets.json`](../defaults/game_presets.json):
+Decktation includes five presets defined in [`defaults/game_presets.json`](../defaults/game_presets.json):
 
 | Preset | Behavior |
 | --- | --- |
 | **World of Warcraft** | For chat channels, opens chat, adds the selected channel command, and sends with Enter. |
 | **WoW Forever** | Uses WoW channels and opens and submits chat with Enter through the selected keyboard backend. Controller A remains available in the profile editor. |
+| **WoW Castellano** | Uses the WoW channels with Spanish spoken triggers, forces Spanish transcription, and adds the `/invite` command; opens and submits chat with Enter. |
 | **Guild Wars 2** | For chat channels, opens chat, adds the selected channel command, and sends with Enter. |
 | **Generic** | Enters text directly in the focused field without opening or sending game chat. |
 
@@ -51,13 +52,13 @@ In **Mode → Edit game profile → Sending**, **Spoken channel language** follo
 
 The [bundled vocabulary](../defaults/channel_languages.json) provides localized starter phrases for all 100 languages in the Whisper language selector, including the 25 languages supported by the bundled Parakeet models. They map to the existing game-profile commands. Localized phrases and model recognition still need in-game validation, and games may require their own command aliases. For example, with Russian triggers and **Remember channel** enabled, “Гильдия, всем привет” selects Guild and the next unprefixed message reuses it. To customize the prefix the game receives, edit **Chat command** for that channel.
 
-Built-in WoW channels include `say`, `party`, `raid`, `guild`, `officer`, `yell`, `instance`, `whisper`, `reply`, `type`, and `alert` (raid warning). GW2 includes `say`, `map`, `party`, `squad` (also `raid`), `team`, `guild`, `guild one` through `guild six`, `whisper`, and `type`.
+Built-in WoW channels include `say`, `party`, `raid`, `guild`, `officer`, `yell`, `instance`, `whisper`, `reply`, `invite` (WoW Castellano), `type`, and `alert` (raid warning). GW2 includes `say`, `map`, `party`, `squad` (also `raid`), `team`, `guild`, `guild one` through `guild six`, `whisper`, and `type`.
 
 ### Commands by profile
 
-This table lists one English spoken trigger per command and the command prepended to your message. Alternate spellings and digit forms are also accepted. Start with the trigger, then say the message. Customize mappings and triggers in **Mode → Edit game profile**. Numbered and named WoW channels shipped in v0.3.22. WoW Forever is available in v0.3.23 and later; check your installed profile for availability.
+This table lists one English spoken trigger per command and the command prepended to your message. Alternate spellings and digit forms are also accepted. Start with the trigger, then say the message. Customize mappings and triggers in **Mode → Edit game profile**. Numbered and named WoW channels shipped in v0.3.22. WoW Forever is available in v0.3.23 and later; check your installed profile for availability. WoW Castellano shares the WoW/Forever commands and adds Spanish triggers, including `invitar a` (also `invita a`, `invitar`) for `/invite`; see [WoW Castellano voice commands](../README.md#wow-castellano-voice-commands).
 
-Without a prefix, both WoW profiles and GW2 default to Say; Generic defaults to Type. **Remember channel** can reuse your last spoken channel. Unavailable channel triggers remain ordinary message text.
+Without a prefix, all three WoW profiles and GW2 default to Say; Generic defaults to Type. **Remember channel** can reuse your last spoken channel. Unavailable channel triggers remain ordinary message text.
 
 “Type only” means no prefix and no chat open or submission. A dash means the trigger is unavailable in that profile.
 
@@ -94,9 +95,9 @@ Without a prefix, both WoW profiles and GW2 default to Say; Generic defaults to 
 | `guild five` | — | `/g5` | — |
 | `guild six` | — | `/g6` | — |
 
-Whisper requires the recipient before the message, for example “whisper Thrall hello”. WoW reply uses the last incoming whisper. Numbered and named WoW routes depend on your joined channels; verify with `/chatlist` and adjust the mappings below. Both WoW profiles share commands but use different default submission inputs, as described above.
+Whisper requires the recipient before the message, for example “whisper Thrall hello”. WoW reply uses the last incoming whisper. Numbered and named WoW routes depend on your joined channels; verify with `/chatlist` and adjust the mappings below. The three WoW profiles share channel commands, and WoW Castellano adds Spanish triggers and the `invite` command; WoW and WoW Forever differ in default submission inputs, as described above.
 
-All four profiles also support the English **command** prefix described below. It enters any dictated slash command; the target game determines whether that command exists.
+All five profiles also support the English **command** prefix described below, except WoW Castellano, which forces Spanish transcription. It enters any dictated slash command; the target game determines whether that command exists.
 
 ### Spoken slash commands
 

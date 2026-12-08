@@ -1146,7 +1146,7 @@ const DecktationPanel: VFC<{ logic: DecktationLogic }> = ({ logic }) => {
 								if (!result.success) { setRememberLastChannel(!next); setRpcError(result.error || t("Could not update channel setting")); }
 							}} /></PanelSectionRow>
 						<PanelSectionRow><ToggleField label={t("Spoken punctuation")} checked={spokenPunctuation}
-							description={t("With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.")}
+							description={t("With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.")}
 							onChange={async (next: boolean) => {
 								try {
 									const result = await setSpokenPunctuationRpc(next);

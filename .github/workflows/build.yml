@@ -84,8 +84,13 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: decktation
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: decktation
 
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/v')
@@ -181,7 +186,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: decktation.zip
-          path: build-output/decktation.zip
+          path: decktation/build-output/decktation.zip
           archive: false
           retention-days: 30
 

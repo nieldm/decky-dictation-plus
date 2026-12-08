@@ -177,7 +177,7 @@
   "Cancel (touch)": "取消（触摸）",
   "Change binding": "更改按键组合",
   "Spoken punctuation": "语音标点",
-  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.": "使用英语或自动检测时，说出 comma、period 或 question mark 可插入标点。关闭后将按字面输入这些单词。",
+  "With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.": "使用英语或自动检测时，说出 comma、period 或 question mark 可插入标点。使用西班牙语时，说出 abre interrogación、cierra interrogación、abre exclamación 或 cierra exclamación。关闭后将按字面输入这些单词。",
   "Could not set spoken punctuation": "无法设置语音标点",
   "Microphone troubleshooting": "麦克风故障排查",
   "Microphone guide. Use Up and Down to scroll.": "麦克风指南。使用上、下键滚动。",

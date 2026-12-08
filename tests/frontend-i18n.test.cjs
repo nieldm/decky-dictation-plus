@@ -156,13 +156,14 @@ test('visible JSX strings and literal translation keys are covered',()=>{
 test('binding capture outcomes and English speech examples work in every locale',()=>{
  const outcomes=['Binding timed out. Your previous binding is unchanged.','Controller disconnected. Your previous binding is unchanged.','Use at most five buttons.','Finish recording before changing the binding.','Controller listener unavailable.','Binding session ended.'];
  const commandKey='Say command gg to enter /gg, or command ready for /ready. Use English or Auto Detect. Commands follow your sending settings.';
- const punctuationKey='With English or Auto Detect, say comma, period, or question mark to insert punctuation. Turn off to type these words literally.';
+ const punctuationKey='With English or Auto Detect, say comma, period, or question mark to insert punctuation. With Spanish, say abre interrogación, cierra interrogación, abre exclamación, or cierra exclamación. Turn off to type these words literally.';
  for(const lang of ['en','es','ru','pt','pl','ko','ja','de','fr','zh']) {
   const {api}=load(lang),catalog=require('../src/locales/'+lang+'.json');
   assert.equal(api.t('Binding saved: {binding}',{binding:'L1 + B'}),catalog['Binding saved: {binding}'].replace('{binding}','L1 + B'));
   for(const key of outcomes)assert.equal(api.t(key),catalog[key]);
   for(const example of ['command gg','/gg','command ready','/ready'])assert.ok(api.t(commandKey).includes(example),lang+': '+example);
   for(const example of ['comma','period','question mark'])assert.ok(api.t(punctuationKey).includes(example),lang+': '+example);
+  for(const example of ['abre interrogación','cierra interrogación','abre exclamación','cierra exclamación'])assert.ok(api.t(punctuationKey).includes(example),lang+': '+example);
  }
  const source=fs.readFileSync(path.resolve(__dirname,'../src/index.tsx'),'utf8');
  assert.ok(source.includes('setRpcError(t(result.error || "Binding cancelled.'));
